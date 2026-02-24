@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SixMounths</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --primary: #ff4f9a;
+    --secondary: #ff9ecb;
+    --bg-color: #ffd6e8;
+    --text-shadow: 2px 2px 0px #00000020;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle, #fff0f6 0%, #ffd6e8 100%);
+    font-family: 'Press Start 2P', cursive;
+    overflow: hidden;
+    color: var(--primary);
+    text-align: center;
+    height: 100vh;
+}
+
+/* Efecto de corazones flotantes en el fondo */
+.background-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 10s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+}
+
+h1 {
+    font-size: 1.5rem; /* Ajustado para móviles */
+    text-shadow: var(--text-shadow);
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 25px;
+    padding: 15px 25px;
+    font-family: 'Press Start 2P';
+    font-size: 0.8rem;
+    background: var(--primary);
+    border: 4px solid #fff;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.1s;
+    text-transform: uppercase;
+}
+
+button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+}
+
+/* Contenedor tipo Polaroid */
+#photo-container {
+    width: 260px;
+    height: 300px;
+    background: white;
+    padding: 10px 10px 40px 10px; /* Espacio abajo para parecer polaroid */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+#photo-container:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #ddd; /* Color de carga */
+    display: none; /* Ocultamos todas por defecto */
+}
+
+.photo.active {
+    display: block;
+    animation: fadeEffect 1s;
+}
+
+@keyframes fadeEffect {
+    from {opacity: 0.4;}
+    to {opacity: 1;}
+}
+
+#info-box {
+    background: rgba(255, 255, 255, 0.6);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 10px;
+    width: 90%;
+    max-width: 400px;
+    border: 2px solid #fff;
+}
+
+#month-label {
+    color: #ff85b3;
+    font-size: 0.7rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+#phrase {
+    font-size: 0.75rem;
+    min-height: 50px; /* Evita saltos de altura */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#timer {
+    margin-top: 15px;
+    font-size: 0.65rem;
+    background: #fff;
+    padding: 8px;
+    border-radius: 5px;
+    border: 2px dashed var(--primary);
+    display: inline-block;
+}
+
+/* Animación final */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh) rotate(720deg); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background-hearts" id="bg-hearts"></div>
+
+<div id="start" class="screen">
+    <h1>💕 6 MESES <br>CONTIGO 💕</h1>
+    <p>24/08/2025 – 24/02/2026</p>
+    <p style="font-size: 0.6rem; margin-top: 10px;">(Sube el volumen 🔊)</p>
+    <button onclick="nextScreen()">START GAME ▶</button>
+</div>
+
+<div id="main" class="screen hidden">
+    <div id="photo-container">
+        <img src="mes1.jpg" class="photo active" alt="Mes 1">
+        <img src="mes2.jpg" class="photo" alt="Mes 2">
+        <img src="mes3.jpg" class="photo" alt="Mes 3">
+        <img src="mes4.jpg" class="photo" alt="Mes 4">
+        <img src="mes5.jpg" class="photo" alt="Mes 5">
+        <img src="mes6.jpg" class="photo" alt="Mes 6">
+    </div>
+
+    <div id="info-box">
+        <div id="month-label">Nivel 1: El Comienzo</div>
+        <div id="phrase">Cargando recuerdos...</div>
+    </div>
+    
+    <div id="timer">Calculando tiempo juntos...</div>
+
+    <button onclick="finalScreen()">LEVEL UP! 💗</button>
+</div>
+
+<div id="final" class="screen hidden">
+    <h1>🏆 ¡FELICIDADES! 🏆</h1>
+    <p>Has desbloqueado mi corazón<br>para siempre.</p>
+    <br>
+    <p style="font-size: 0.7rem">Gracias por ser mi Player 2 🎮</p>
+    <p style="font-size: 0.7rem">Te amo infinitamente.</p>
+    
+    <button onclick="restart()">Ver de nuevo ↺</button>
+</div>
+
+<audio id="music" src="musica.mp3" loop></audio>
+
+<script>
+// --- CONFIGURACIÓN ---
+const startDate = new Date('2025-08-24T18:30:00'); // Fecha de inicio
+
+const phrases = [
+    "Mes 1: Todo empezaba a sentirse diferente y mágico 💕",
+    "Mes 2: Descubriendo que tu risa es mi sonido favorito 🌸",
+    "Mes 3: Ya no imagino mis días sin ti 💞",
+    "Mes 4: Coleccionando momentos que valen oro ✨",
+    "Mes 5: Cada día más seguros, cada día más unidos 💗",
+    "Mes 6: Medio año y te sigo eligiendo todos los días 💖"
+];
+
+// --- LÓGICA ---
+let index = 0;
+let slideInterval;
+
+// Generar corazones de fondo
+function createHearts() {
+    const container = document.getElementById('bg-hearts');
+    const heartSymbols = ['💖', '💕', '💗', '🥰', '🌸'];
+    
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('floating-heart');
+        heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        container.appendChild(heart);
+        
+        // Limpiar para no saturar memoria
+        setTimeout(() => heart.remove(), 10000);
+    }, 1000); // Crea un corazón cada segundo
+}
+
+function nextScreen() {
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("main").classList.remove("hidden");
+    
+    const music = document.getElementById("music");
+    music.volume = 0.5; // Volumen suave
+    music.play().catch(e => console.log("Audio requiere interacción"));
+
+    startSlideshow();
+}
+
+function finalScreen() {
+    document.getElementById("main").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+    launchConfetti();
+}
+
+function restart() {
+    location.reload();
+}
+
+// Timer preciso
+function startTimer() {
+    const el = document.getElementById('timer');
+    
+    setInterval(() => {
+        const now = new Date();
+        const diff = now - startDate;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        el.innerText = `${days}d ${hours}h ${minutes}m ${seconds}s JUNTOS`;
+    }, 1000);
+}
+
+// Carrusel de Fotos
+function startSlideshow() {
+    showSlide(0);
+    slideInterval = setInterval(() => {
+        index = (index + 1) % phrases.length;
+        showSlide(index);
+    }, 4000); // Cambia cada 4 segundos
+}
+
+function showSlide(i) {
+    const photos = document.querySelectorAll(".photo");
+    photos.forEach(p => p.classList.remove("active"));
+    
+    // Si la foto no existe o hay error, no romperá el código
+    if(photos[i]) photos[i].classList.add("active");
+
+    document.getElementById("month-label").innerText = `NIVEL ${i + 1}/6 COMPLETADO`;
+    document.getElementById("phrase").innerText = phrases[i];
+}
+
+// Efecto Confeti Simple
+function launchConfetti() {
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = -10 + 'px';
+        confetti.style.backgroundColor = ['#ff0', '#f00', '#0f0', '#00f'][Math.floor(Math.random() * 4)];
+        confetti.style.animationDuration = (Math.random() * 2 + 1) + 's';
+        document.body.appendChild(confetti);
+        
+        setTimeout(() => confetti.remove(), 3000);
+    }
+}
+
+// Iniciar
+createHearts();
+startTimer();
+
+</script>
+
+</body>
+</html>
